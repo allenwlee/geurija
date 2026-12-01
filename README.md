@@ -2,7 +2,7 @@
 
 ### '그리자' means "Let's Draw" in Korean.
 
-Geurija turns an evidence-backed software trace into a still or a short Manim film. Follow a record through a database write, or show how a decision changes which records reach the next step. Use the built-in renderer for a structured trace and the custom Manim workflow for scenes that need to follow several records through a branch or retry.
+Geurija turns an evidence-backed software trace into a still or a short [Manim](https://github.com/ManimCommunity/manim) film. Follow a record through a database write, or show how a decision changes which records reach the next step. Use the built-in renderer for a structured trace and the custom Manim workflow for scenes that need to follow several records through a branch or retry.
 
 ## See what survives a delayed ranking
 
