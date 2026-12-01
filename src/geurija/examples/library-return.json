@@ -1,0 +1,35 @@
+{
+  "title": "Where a library return goes",
+  "subject": "Return slip R-014",
+  "context": "Fictional example",
+  "steps": [
+    {
+      "label": "Scan the book",
+      "operation": "kiosk.check_in",
+      "detail": "The kiosk accepts the barcode on the returned book.",
+      "evidence": "scan log #14",
+      "state": "observed"
+    },
+    {
+      "label": "Close the loan",
+      "operation": "loans.returned_at",
+      "detail": "The database commits the return time on the existing loan.",
+      "evidence": "loan row #37",
+      "state": "observed"
+    },
+    {
+      "label": "Queue a receipt",
+      "operation": "receipts.enqueue",
+      "detail": "A worker can now pick up the receipt for this return.",
+      "evidence": "queue entry #82",
+      "state": "observed"
+    },
+    {
+      "label": "Deliver the receipt",
+      "operation": "mailer.deliver",
+      "detail": "The trace ends before the mailer confirms delivery.",
+      "evidence": "No delivery receipt",
+      "state": "pending"
+    }
+  ]
+}

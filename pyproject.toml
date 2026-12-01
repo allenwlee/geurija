@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geurija"
+version = "0.1.0"
+description = "Draw one object's journey through software as a still or a short film."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "0BSD"
+license-files = ["LICENSE"]
+dependencies = ["manim>=0.22.1,<0.23"]
+
+[project.scripts]
+geurija = "geurija.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+geurija = ["examples/*.json", "skills/geurija/SKILL.md"]
