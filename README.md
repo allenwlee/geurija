@@ -8,11 +8,11 @@ Geurija turns an evidence-backed software trace into a still or a short [Manim](
 
 ## See what survives a delayed ranking
 
-In this fictional Chatter example, the 09:30 ranking is held and its saved capture stays available. At 10:00, the outage comes from recent captures, while the benchmark correction comes from an earlier pending decision. This frame is from the end of the custom Manim scene.
+In this fictional Chatter example, the 09:30 ranking is held and its saved capture stays available. At 10:00, the outage comes from recent captures, while the benchmark correction comes from an earlier pending decision. The custom Manim scene follows both stories into the final ranking.
 
-![Final frame of the Chatter Manim scene. The 10:00 ranking uses captures from 09:15 through 10:00. Its two leads are an outage from those captures and a correction pending since 09:00.](docs/chatter-recovery.png)
+![Animated Chatter recovery scene. A delayed ranking moves aside while its saved capture remains. An outage from recent captures and an older pending correction advance as the two 10:00 leads.](docs/chatter-recovery.gif)
 
-[Watch the 14-second Manim clip](docs/chatter-recovery.mp4)
+[Watch the 14-second Manim clip](docs/chatter-recovery.mp4) · [View the final frame](docs/chatter-recovery.png)
 
 Start with a question the viewer should be able to answer. Draw the opening still, show what changes and what survives, then pause before the result so the viewer can predict it. The guide covers storyboarding, Manim techniques, and the prediction test. [Decision and recovery workflow](src/geurija/skills/geurija/references/animating-a-decision.md)
 
