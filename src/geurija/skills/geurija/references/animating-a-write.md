@@ -2,6 +2,14 @@
 
 Start with a question someone could answer by pausing the film. For the walkthrough that prompted this guide, it was “Did we save the post twice, or did one saved post acquire two release links?” A dot visiting each stage could illustrate either explanation. Seeing the same post ID appear in two rows with different release IDs answers the question.
 
+## Find a visual reference on YouTube Shorts
+
+The original walkthrough started with two videos supplied by the viewer. When you have no supplied reference, choose one yourself before drawing the storyboard.
+
+1. **Craft the search term first.** Translate the scene into something another animator might have drawn. “One saved post points to two releases” becomes `foreign key one to many animation`. Use the name of the structure or operation and the action you want to see. Internal product names rarely help here.
+2. **Search YouTube Shorts and inspect the results.** Open the most promising Shorts and play the relevant passage. In this example, look for a parent key staying visible as it appears in two child rows. If the results only discuss database design, refine the query to `foreign key copied into child rows animation` and search again.
+3. **Pick one or two and stop.** One Short is enough when its motion explains the handoff. Pick a second if it contributes a different view, such as a feed item appearing after the write. In the storyboard notes, keep the query, each selected Short’s link and timestamp, and one sentence describing what stays in view and what changes. If the search yields no usable clip, record that outcome and storyboard from the trace.
+
 ## Find the frame that explains the failure
 
 1. **Follow one observed case from its ordinary entry point.** Read the saved input, the fields the deciding function actually read, the writer, the committed rows and what the reader displayed. If a run shows where an item disappeared but gives no reason, say where the evidence ends. For a film about *why*, choose a case whose decision you can demonstrate. Distinguish what happened in the observed run from what a local replay proved.
@@ -28,7 +36,7 @@ Use actual keys and column names for an observed trace. If an ID is shortened, u
 
 I sampled short passages in the actual YouTube player. In the first, an organizer gains an item. That suggested keeping the feed visible while a card appears. In the second, a lookup highlights the particular branch it follows. That suggested highlighting the field the alias check read and following specific keys into the destination rows. The repeated post ID and the two release IDs came from the trace. [ByteByteGo, around 0:44](https://www.youtube.com/watch?v=ouipSd_5ivQ&t=44s) · [ByteMonk, around 3:25](https://www.youtube.com/watch?v=Q9xD4J3tezw&t=205s)
 
-For another reference, use the storyboard to locate a passage, then play it and inspect frames a moment apart. In this case the browser player worked after a direct stream request failed. I checked that the intended video was playing and that its playback clock and decoded-frame count advanced. Record the timestamp and the particular movement you borrowed.
+For those longer supplied videos, I used the storyboard to locate a passage, then played it and inspected frames a moment apart. The browser player worked after a direct stream request failed. I checked that the intended video was playing and that its playback clock and decoded-frame count advanced.
 
 ## Render and check the result
 
