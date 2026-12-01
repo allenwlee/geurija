@@ -30,6 +30,10 @@ The fictional Lantern example follows post P17. Two names reach the writer. The 
 
 Positive zoom steps back for context. Negative zoom moves inside. Either detail level works with each zoom. A PNG shows the final frame at the selected scope. For the original whole-trace overview with a custom duration ([library return still](docs/library-return.png)), use `geurija render scene.json overview.mp4 --seconds 10`.
 
+## Explain a decision or recovery
+
+For a branch, retry, or rolling window, start from a real question and build an opening still that makes the important records visible. A custom Manim scene can then follow what survives the decision and show where the resulting output came from. The [decision and recovery workflow](src/geurija/skills/geurija/references/animating-a-decision.md) includes a pause-and-predict test and a worked example.
+
 ## Find a visual reference
 
 For fresh YouTube Shorts research, your **agent needs Exa or an equivalent search provider such as Firecrawl**. Configure the provider in your agent. Geurija's renderer reads local files and works offline. An existing reference or previously documented motion can be used immediately, including the two checked Shorts in the worked example.
