@@ -2,9 +2,19 @@
 
 ### '그리자' means "Let's Draw" in Korean.
 
-Geurija helps you see what one method did to one object. Give it the method, the records it touched, and the evidence for the change. It renders a five-second film. Ask for more detail to hear the explanation, or change zoom to see where the method sits.
+Geurija turns an evidence-backed software trace into a still or a short Manim film. Follow a record through a database write, or show how a decision changes which records reach the next step. Use the built-in renderer for a structured trace and the custom Manim workflow for scenes that need to follow several records through a branch or retry.
 
-## Make a film
+## See what survives a delayed ranking
+
+In this fictional Chatter example, the 09:30 ranking is held and its saved capture stays available. At 10:00, the outage comes from recent captures, while the benchmark correction comes from an earlier pending decision. This frame is from the end of the custom Manim scene.
+
+![Final frame of the Chatter Manim scene. The 10:00 ranking uses captures from 09:15 through 10:00. Its two leads are an outage from those captures and a correction pending since 09:00.](docs/chatter-recovery.png)
+
+[Watch the 14-second Manim clip](docs/chatter-recovery.mp4)
+
+Start with a question the viewer should be able to answer. Draw the opening still, show what changes and what survives, then pause before the result so the viewer can predict it. The guide covers storyboarding, Manim techniques, and the prediction test. [Decision and recovery workflow](src/geurija/skills/geurija/references/animating-a-decision.md)
+
+## Render a structured trace
 
 Use Python 3.12 or newer with the [Manim system dependencies](https://docs.manim.community/en/stable/installation/uv.html). Narrated MP4s also need FFmpeg and an installed system voice (macOS `say` or eSpeak NG). From a checkout:
 
@@ -32,10 +42,6 @@ The fictional Lantern example follows post P17. Two names reach the writer. The 
 
 Positive zoom steps back for context. Negative zoom moves inside. Either detail level works with each zoom. A PNG shows the final frame at the selected scope. For the original whole-trace overview with a custom duration ([library return still](docs/library-return.png)), use `geurija render scene.json overview.mp4 --seconds 10`.
 
-## Explain a decision or recovery
-
-For a branch, retry, or rolling window, start from a real question and build an opening still that makes the important records visible. A custom Manim scene can then follow what survives the decision and show where the resulting output came from. The [decision and recovery workflow](src/geurija/skills/geurija/references/animating-a-decision.md) includes a pause-and-predict test and a worked example.
-
 ## Find a visual reference
 
 For fresh YouTube Shorts research, your **agent needs Exa or an equivalent search provider such as Firecrawl**. Configure the provider in your agent. Geurija's renderer reads local files and works offline. An existing reference or previously documented motion can be used immediately, including the two checked Shorts in the worked example.
@@ -55,4 +61,8 @@ Use `geurija example` for a library return or `geurija example lantern` for a da
 | `narration` | Three spoken lines for each narrated zoom, keyed by `"-1"`, `"0"`, `"1"`, or `"2"`. The renderer times the three beats to the actual speech. |
 | `write` | For a committed relationship write, name the `source` table, its `key`, the `target` table and its `keys`, and the link `table` and two `columns`. Optional `labels` identify the findings for the target keys. Optional `cause` explains why they reached the writer. |
 
-The bundled agent skill describes how to trace an ordinary call, storyboard the deciding write and verify the finished film. Run `geurija skill-path` to locate it. [Agent instructions](src/geurija/skills/geurija/SKILL.md) · [0BSD license](LICENSE)
+The bundled agent skill describes how to trace an ordinary call, storyboard a write or a recovery, and verify the finished film. Run `geurija skill-path` to locate it. [Agent instructions](src/geurija/skills/geurija/SKILL.md)
+
+## License
+
+Geurija uses the Zero-Clause BSD license (0BSD). You can use, copy, modify, and distribute it for any purpose, including commercially, without an attribution requirement. [License text](LICENSE)
