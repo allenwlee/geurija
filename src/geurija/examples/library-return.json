@@ -12,9 +12,9 @@
     },
     {
       "label": "Close the loan",
-      "operation": "loans.returned_at",
+      "operation": "loans.close",
       "detail": "The database commits the return time on the existing loan.",
-      "evidence": "loan row #37",
+      "evidence": "loan #37 · returned_at saved",
       "state": "observed"
     },
     {
@@ -31,5 +31,52 @@
       "evidence": "No delivery receipt",
       "state": "pending"
     }
-  ]
+  ],
+  "focus": 1,
+  "inside": [
+    {
+      "label": "Find the open loan",
+      "operation": "loans.find_open",
+      "detail": "The barcode identifies the open loan.",
+      "evidence": "loan #37",
+      "state": "observed"
+    },
+    {
+      "label": "Save the return time",
+      "operation": "loans.save",
+      "detail": "The existing loan receives a return timestamp.",
+      "evidence": "loan #37 · returned_at",
+      "state": "observed"
+    }
+  ],
+  "parent": {
+    "label": "Library check-in",
+    "members": [
+      0,
+      1,
+      2
+    ]
+  },
+  "narration": {
+    "0": [
+      "Follow return slip fourteen. The book already has an open loan. Closing that loan means changing the record that belongs to this checkout.",
+      "The returns method writes a time into the returned at field. That value is how the library knows the book came back.",
+      "Look at loan thirty seven. It is the same loan after the write. A timestamp on that row is the evidence that the return was saved."
+    ],
+    "-1": [
+      "Inside the return method there are two actions. Start with the barcode from the slip. The library uses it to find the open loan.",
+      "Once it has loan thirty seven, it can write the return time onto that row. The barcode identifies the book and the loan identifies the checkout.",
+      "The saved time is the evidence for the second action. You can follow the same loan number from the lookup to the write."
+    ],
+    "1": [
+      "The kiosk scans the returned book and passes its barcode to the loan method. Follow return slip fourteen through that handoff.",
+      "The middle step closes loan thirty seven. It writes a returned at time on the existing record, which is the durable change in this trace.",
+      "The next step queues a receipt. A queue entry shows that a worker can pick up the request. Delivery still needs its own evidence."
+    ],
+    "2": [
+      "The library check in workflow connects the scan, the loan update, and the receipt request. The same return slip ties these actions together.",
+      "Look at the middle method. The kiosk supplied the barcode. The loan method found the matching record and saved the return time.",
+      "After that write the receipt request enters a queue. The workflow has evidence of a scan, a changed loan, and a queued job."
+    ]
+  }
 }

@@ -1,0 +1,101 @@
+{
+  "title": "Why did one post produce two cards?",
+  "context": "Fictional example",
+  "subject": "Post P17",
+  "steps": [
+    {
+      "label": "Read the post",
+      "operation": "posts.read",
+      "detail": "One post contains the reporter’s text and a quoted announcement.",
+      "evidence": "post P17",
+      "state": "observed"
+    },
+    {
+      "label": "Extract the names",
+      "operation": "names.extract",
+      "detail": "Two strings survive the alias check.",
+      "evidence": "Lantern · Lantern Search",
+      "state": "observed"
+    },
+    {
+      "label": "Link one post to two releases",
+      "operation": "sources.link",
+      "detail": "One saved post now points to two different releases.",
+      "evidence": "P17 → R41 · P17 → R42",
+      "state": "observed"
+    },
+    {
+      "label": "Read the release cards",
+      "operation": "feed.read",
+      "detail": "Each linked release gets its own card.",
+      "evidence": "Lantern · Lantern Search",
+      "state": "observed"
+    }
+  ],
+  "focus": 2,
+  "inside": [
+    {
+      "label": "Read the keys",
+      "operation": "sources.keys",
+      "detail": "The writer receives P17 and two release IDs.",
+      "evidence": "P17 · R41 · R42",
+      "state": "observed"
+    },
+    {
+      "label": "Save both links",
+      "operation": "sources.save",
+      "detail": "Both rows reuse the same post key.",
+      "evidence": "P17 → R41 · P17 → R42",
+      "state": "observed"
+    }
+  ],
+  "parent": {
+    "label": "Release publication",
+    "members": [
+      0,
+      1,
+      2
+    ]
+  },
+  "write": {
+    "source": "posts",
+    "key": "P17",
+    "target": "releases",
+    "keys": [
+      "R41",
+      "R42"
+    ],
+    "labels": [
+      "Lantern",
+      "Lantern Search"
+    ],
+    "table": "release_sources",
+    "columns": [
+      "post_id",
+      "release_id"
+    ],
+    "cause": "The alias check missed “aka Lantern” in the quoted announcement."
+  },
+  "narration": {
+    "0": [
+      "Start with the saved post on the left. The reporter called the release Lantern. The quoted announcement called it Lantern Search, also known as Lantern.",
+      "The alias check only read the reporter’s text. Both names reached the writer with different release IDs. Watch each ID travel into its own source row.",
+      "Read the finished rows across. The post key repeats on the left. The release key changes on the right. One post now points to two releases."
+    ],
+    "-1": [
+      "Look inside the link method. Its inputs are a saved post key and two release keys. Both findings have already passed the alias check.",
+      "The method pairs the post key with each release key. Follow the two copies from the saved post down into the first column.",
+      "The second column keeps the two release keys distinct. Reading both columns together tells you which release each source row links back to the post."
+    ],
+    "1": [
+      "Just before the write, the extractor kept two names. The reporter used Lantern. The quoted announcement used Lantern Search and also called it Lantern.",
+      "The writer receives both findings. Each destination gets a different release key, and both source rows point back to the same saved post.",
+      "The next method reads the releases for the feed. It can draw two cards because two different release records now point to this one post."
+    ],
+    "2": [
+      "Step back to release publication. The workflow reads one saved post, extracts candidate names, and records which releases came from that source.",
+      "Look at the link method inside that workflow. Both names survived extraction, and a different release key arrived for each. The writer pairs both with the same post.",
+      "The completed rows show the publication result. There is one piece of source evidence and there are two separately identified releases linked to it."
+    ]
+  }
+}

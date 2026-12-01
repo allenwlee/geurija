@@ -4,11 +4,12 @@ Start with a question someone could answer by pausing the film. For the walkthro
 
 ## Find a visual reference on YouTube Shorts
 
-The original walkthrough started with two videos supplied by the viewer. When you have no supplied reference, choose one yourself before drawing the storyboard.
+The original walkthrough used two supplied, longer videos. Their techniques were recorded separately for the overview and close-up. The public repo-only reenactment started from a fictional paragraph and used a custom scene that combined the alias check, link write and feed in five seconds. Both were hand authored. The standard renderer now accepts the link write as data. Reference length was never tested as an independent variable.
 
-1. **Craft the search term first.** Translate the scene into something another animator might have drawn. “One saved post points to two releases” becomes `foreign key one to many animation`. Use the name of the structure or operation and the action you want to see. Internal product names rarely help here.
-2. **Search YouTube Shorts and inspect the results.** Open the most promising Shorts and play the relevant passage. In this example, look for a parent key staying visible as it appears in two child rows. If the results only discuss database design, refine the query to `foreign key copied into child rows animation` and search again.
-3. **Pick one or two and stop.** One Short is enough when its motion explains the handoff. Pick a second if it contributes a different view, such as a feed item appearing after the write. In the storyboard notes, keep the query, each selected Short’s link and timestamp, and one sentence describing what stays in view and what changes. If the search yields no usable clip, record that outcome and storyboard from the trace.
+1. **Name the motion.** Write down what stays still, what moves, and what the completed frame must prove. Here the original keys stay put and their copies meet in two link rows.
+2. **Search broadly across Shorts.** Use Exa or an equivalent provider such as Firecrawl to find direct YouTube Shorts links. Try a few distinct queries around the operation, the visible action, and a familiar analogy. This pass tried `foreign key animation one to many rows`, `sql join visual animation matching keys`, `one to many relationship orders customers database example`, and `database indexes lookup animated visualization`. Deduplicate by video ID and shortlist by the move. A title, thumbnail, or transcript alone cannot establish what animates.
+3. **Inspect and select.** Play a few promising passages, compare frames, then retain one or two complementary moves. The player showed one customer key paired with three different order IDs at about 0:09–0:11. That arrangement suits the final pause frame. A second Short at about 0:12–0:13 keeps the owning rows visible and draws links to the referencing rows. Use the visible relationship while drawing this trace's own keys. A Venn diagram from a different candidate described a join without showing row identity. [SQL JOIN Fan-Out](https://www.youtube.com/shorts/Xb8QnVDqlgQ) · [How a foreign key works](https://www.youtube.com/shorts/9a9bgfkePAg)
+4. **Reuse by motion.** Keep the query, accepted link, time and observed technique with the storyboard. Use the same notes for a longer explanation or another zoom. If the search provider only returns text, use the player to judge the motion. If playback is unavailable, record the limit and draw from the evidence. Rendering itself is offline.
 
 ## Find the frame that explains the failure
 
@@ -40,7 +41,7 @@ For those longer supplied videos, I used the storyboard to locate a passage, the
 
 ## Render and check the result
 
-The original two-view cut used two custom Python Manim scenes. Geurija’s JSON renderer produces the linear trace shown in the README. For a custom scene, Manim’s `TransformFromCopy` lets a source value stay visible while its copy travels into a new record. Keep text above the boxes that appear behind it. One draft had both names hidden during extraction, even though its final frame looked correct.
+The original two-view cut used two custom Python Manim scenes. The JSON renderer can now recreate the database close-up from the bundled Lantern scene. Use the optional `write` block to preserve both key origins. The original linear renderer remains available through `--seconds`. For a custom scene, Manim’s `TransformFromCopy` lets a source value stay visible while its copy travels into a new record. Keep text above the boxes that appear behind it. One draft had both names hidden during extraction, even though its final frame looked correct.
 
 I rendered both scenes at 1280 × 720 and 30 frames per second, then used FFmpeg to produce constant-frame-rate MP4s. This command reads back one export.
 

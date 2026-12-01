@@ -1,40 +1,52 @@
 # geurija
 
-Geurija helps people follow one object through a software system. Give it the calls, database rows, and handoffs from a single trace. It draws a still for discussion and animates the same scene into a short MP4. A diamond follows the object as far as the evidence goes.
+Geurija helps you see what one method did to one object. Give it the method, the records it touched, and the evidence for the change. It renders a five-second film. Ask for more detail to hear the explanation, or change zoom to see where the method sits.
 
-![The return slip stops at the receipt queue while delivery remains pending.](docs/library-return.png)
+## Make a film
 
-## Try the fictional library return
-
-Use Python 3.12 or newer with the system dependencies for [Manim Community](https://docs.manim.community/en/stable/installation/uv.html). From a checkout of this repository, install the command in an isolated environment with uv.
+Use Python 3.12 or newer with the [Manim system dependencies](https://docs.manim.community/en/stable/installation/uv.html). Narrated MP4s also need FFmpeg and an installed system voice (macOS `say` or eSpeak NG). From a checkout:
 
 ```sh
 uv tool install --python 3.12 .
-geurija example > return.json
-geurija render return.json renders/return.png
-geurija render return.json renders/return.mp4 --seconds 10
+geurija example lantern > scene.json
+geurija render scene.json write.mp4
+geurija render scene.json narrated.mp4 --detail 1
+geurija render scene.json neighbors.mp4 --zoom 1
+geurija render scene.json inside.mp4 --detail 1 --zoom -1
 ```
 
-Open the PNG or MP4 in your browser. In the example, a library kiosk accepts a book, the database closes its loan, and a job enters the receipt queue. The diamond stops at the queue. A dashed connection marks the outstanding delivery.
+The fictional Lantern example follows post P17. Two names reach the writer. The original keys stay visible while copies of P17, R41, and R42 travel into two rows of `release_sources`. Pause the last frame and read each pair across.
 
-## Draw your own trace
+![One source key, P17, paired with R41 and R42 in two release source rows.](docs/lantern-write.png)
 
-Edit the example JSON. Give the scene a title, a subject identifying the object, and a context such as a run date or “Fictional example.” Each step contains:
-
-| Field | What to put there |
+| Option | What the viewer gets |
 | --- | --- |
-| `label` | A short action the reader will recognize. |
-| `operation` | The method, table field, or queue involved in that action. |
-| `detail` | One short line describing what changed for this object. |
-| `evidence` | A short reference such as a log entry or row ID. At a pending step, say what evidence is missing. |
-| `state` | `observed` for a supported handoff, or `pending` for the unresolved end of the trace. |
+| `--detail 0` (default) | Five silent seconds showing the change. |
+| `--detail 1` | Thirty seconds with three spoken beats explaining input, change and evidence. |
+| `--zoom -1` | Inside the method, with its recorded internal steps. |
+| `--zoom 0` (default) | The focal method. |
+| `--zoom 1` | The previous, focal and next steps, as available in the trace. |
+| `--zoom 2` | The enclosing unit and its traced members, including the focal method. |
 
-A scene fits one to six steps. To zoom in, describe the inner calls of one step in a second scene and keep the subject identifiable across both. Keep labels short enough to read in a still. Geurija reads the evidence descriptions you provide. It works offline during rendering.
+Positive zoom steps back for context. Negative zoom moves inside. Either detail level works with each zoom. A PNG shows the final frame at the selected scope. For the original whole-trace overview with a custom duration ([library return still](docs/library-return.png)), use `geurija render scene.json overview.mp4 --seconds 10`.
 
-For a worked example of a custom Manim walkthrough, see [How to show why a database write changed the screen](src/geurija/skills/geurija/references/animating-a-write.md). It follows one saved post into two release cards and shows which database keys explain the duplicate.
+## Find a visual reference
 
-## Use with a coding agent
+For fresh YouTube Shorts research, your **agent needs Exa or an equivalent search provider such as Firecrawl**. Configure the provider in your agent. Geurija's renderer reads local files and works offline. An existing reference or previously documented motion can be used immediately, including the two checked Shorts in the worked example.
 
-`geurija skill-path` prints the directory of the bundled [agent skill](src/geurija/skills/geurija/SKILL.md). Give that path to your agent or link it into the agent’s skills directory. Ask it to follow one record, show the still first, and animate when requested.
+Search by what needs to move. Try the database operation, a description of the visible action, and a familiar example. Open the shortlisted videos in a player, select one or two, and record the link, timestamp and transferable move. Search results and transcripts help with discovery. Frame inspection tells you whether the motion works. The same reference serves different detail levels and zooms. [Worked search and selection](src/geurija/skills/geurija/references/animating-a-write.md#find-a-visual-reference-on-youtube-shorts)
 
-The [0BSD license](LICENSE) covers this project.
+## Describe your trace
+
+Use `geurija example` for a library return or `geurija example lantern` for a database write. Set `context` to the run date or the example's fictional status. Keep the same `subject` across views.
+
+| Scene field | Meaning |
+| --- | --- |
+| `steps` | One to six ordered steps. Each has a short `label`, `operation`, `detail` describing the effect, an `evidence` reference, and `state` (`observed` or a final `pending`). |
+| `focus` | Zero-based index of the method being explained. Defaults to the first step. |
+| `inside` | The focal method's traced internal steps, in the same format. Required for zoom −1. |
+| `parent` | A `label` and ordered `members` (step indices) for the enclosing unit. Required for zoom +2. |
+| `narration` | Three spoken lines for each narrated zoom, keyed by `"-1"`, `"0"`, `"1"`, or `"2"`. The renderer times the three beats to the actual speech. |
+| `write` | For a committed relationship write, name the `source` table, its `key`, the `target` table and its `keys`, and the link `table` and two `columns`. Optional `labels` identify the findings for the target keys. Optional `cause` explains why they reached the writer. |
+
+The bundled agent skill describes how to trace an ordinary call, storyboard the deciding write and verify the finished film. Run `geurija skill-path` to locate it. [Agent instructions](src/geurija/skills/geurija/SKILL.md) · [0BSD license](LICENSE)
