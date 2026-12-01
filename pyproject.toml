@@ -20,4 +20,4 @@ where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
-geurija = ["examples/*.json", "skills/geurija/SKILL.md"]
+geurija = ["examples/*.json", "skills/geurija/SKILL.md", "skills/geurija/references/*.md"]

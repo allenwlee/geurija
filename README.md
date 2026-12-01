@@ -31,6 +31,8 @@ Edit the example JSON. Give the scene a title, a subject identifying the object,
 
 A scene fits one to six steps. To zoom in, describe the inner calls of one step in a second scene and keep the subject identifiable across both. Keep labels short enough to read in a still. Geurija reads the evidence descriptions you provide. It works offline during rendering.
 
+For a worked example of a custom Manim walkthrough, see [How to show why a database write changed the screen](src/geurija/skills/geurija/references/animating-a-write.md). It follows one saved post into two release cards and shows which database keys explain the duplicate.
+
 ## Use with a coding agent
 
 `geurija skill-path` prints the directory of the bundled [agent skill](src/geurija/skills/geurija/SKILL.md). Give that path to your agent or link it into the agent’s skills directory. Ask it to follow one record, show the still first, and animate when requested.
