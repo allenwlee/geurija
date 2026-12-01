@@ -1,5 +1,7 @@
 # geurija
 
+### '그리자' means "Let's Draw" in Korean.
+
 Geurija helps you see what one method did to one object. Give it the method, the records it touched, and the evidence for the change. It renders a five-second film. Ask for more detail to hear the explanation, or change zoom to see where the method sits.
 
 ## Make a film
