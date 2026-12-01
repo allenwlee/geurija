@@ -4,7 +4,7 @@
 
 Reading agent output all day can be tiring. Agents often use shorthand, jargon-laced prose that can be extremely dense and difficult to understand, while a human has at his/her disposal a whiteboard to better illustrate especially complex ideas. This project gives your agent something better: a way not just to visually represent an idea but animate it.
 
-In particular, [3Blue1Brown] (https://www.youtube.com/c/3blue1brown)'s videos are immensely helpful. So  geurija turns an evidence-backed software trace into a still or a short using his [Manim](https://github.com/ManimCommunity/manim), an open-source Python library for creating animations from code. Follow a record through a database write, or show how a decision changes which records reach the next step. Use the built-in renderer for a structured trace and the custom Manim workflow for scenes that need to follow several records through a branch or retry.
+In particular, [3Blue1Brown](https://www.youtube.com/c/3blue1brown)'s videos are immensely helpful. So  geurija turns an evidence-backed software trace into a still or a short using his [Manim](https://github.com/ManimCommunity/manim), an open-source Python library for creating animations from code. Follow a record through a database write, or show how a decision changes which records reach the next step. Use the built-in renderer for a structured trace and the custom Manim workflow for scenes that need to follow several records through a branch or retry.
 
 ## See what survives a delayed ranking
 
